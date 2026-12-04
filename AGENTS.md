@@ -5,28 +5,10 @@ An HTTP/1.x server library for Pony, built on lori. The user's actor is the conn
 <!-- contributor-only -->
 ## Contributing with an AI assistant
 
-This is a Pony project. The ponylang org maintains a set of LLM coding skills. Get set up with them before contributing:
-
-- **Not set up yet?** Install them once:
-
-  ```bash
-  git clone https://github.com/ponylang/llm-skills.git
-  cd llm-skills
-  python install.py
-  ```
-
-- **Already set up?** Make sure you're on the latest. If you installed with the script above, `git pull` in the directory where you cloned `llm-skills` and the symlinked skills update automatically — if you set them up another way, refresh them however that setup expects.
-
-See the [llm-skills README](https://github.com/ponylang/llm-skills) for details and other harnesses.
-
-When you start working on this project, load the `pony-skills` skill — it tells your assistant which Pony skill to use for each task.
+Load the `pony-skills` skill when you start work on this project (see [ponylang/llm-skills](https://github.com/ponylang/llm-skills) to install or update it). Use the Pony skills it identifies for your task.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md).
 <!-- /contributor-only -->
-
-## Prose model
-
-If you are running on an Anthropic model, use `claude-opus-4-6` for writing comments, documentation, and other prose. Prose quality from Anthropic models dropped starting with Opus 4.7 and has gotten worse with each subsequent release.
 
 ## Linting
 
@@ -34,7 +16,7 @@ Run `make lint` before considering any work done. Fix all issues it reports. `ma
 
 ## Building and testing
 
-```
+```bash
 make ssl=4.0.x                       # build + run tests (OpenSSL 4.x)
 make ssl=3.0.x                       # build + run tests (OpenSSL 3.x)
 make ssl=1.1.x                       # OpenSSL 1.1.x
@@ -57,7 +39,7 @@ Concretely: a field name containing `_` is a valid RFC 9110 §5.6.2 token, so we
 
 The design mirrors lori's own layering — a protocol class, an actor trait, and a lifecycle-event-receiver trait:
 
-```
+```text
 lori:  TCPConnection (class) + TCPConnectionActor (trait) + ServerLifecycleEventReceiver (trait)
 http:  HTTPServer    (class) + HTTPServerActor    (trait) + HTTPServerLifecycleEventReceiver (trait)
 ```
@@ -71,4 +53,3 @@ The parser and the connection lifecycle are each a small state machine, with sta
 ## Conventions
 
 - `_Unreachable()` (`_mort.pony`) for impossible code paths.
-- `\nodoc\` on test classes.
