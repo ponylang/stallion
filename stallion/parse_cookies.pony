@@ -71,17 +71,17 @@ primitive ParseCookies
 
       if trimmed.size() > 0 then
         // Find first "="
-        var eq: USize = 0
+        var eq_pos: USize = 0
         let tsize = trimmed.size()
-        while (eq < tsize) and
-          try trimmed(eq)? != '=' else false end
+        while (eq_pos < tsize) and
+          try trimmed(eq_pos)? != '=' else false end
         do
-          eq = eq + 1
+          eq_pos = eq_pos + 1
         end
 
-        if eq < tsize then
-          let name = _OWS.trim(trimmed.trim(0, eq))
-          var value = _OWS.trim(trimmed.trim(eq + 1))
+        if eq_pos < tsize then
+          let name = _OWS.trim(trimmed.trim(0, eq_pos))
+          var value = _OWS.trim(trimmed.trim(eq_pos + 1))
 
           // Strip surrounding double quotes
           if (value.size() >= 2) and
