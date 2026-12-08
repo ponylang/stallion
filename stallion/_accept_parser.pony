@@ -87,18 +87,18 @@ primitive _AcceptParser
         if trimmed.size() == 0 then continue end
 
         // Find the = in param
-        var eq: USize = 0
+        var eq_pos: USize = 0
         let psize = trimmed.size()
-        while (eq < psize) and
-          try trimmed(eq)? != '=' else false end
+        while (eq_pos < psize) and
+          try trimmed(eq_pos)? != '=' else false end
         do
-          eq = eq + 1
+          eq_pos = eq_pos + 1
         end
 
-        if eq < psize then
+        if eq_pos < psize then
           let pname: String val =
-            _OWS.trim(trimmed.trim(0, eq)).lower()
-          let pval = _OWS.trim(trimmed.trim(eq + 1))
+            _OWS.trim(trimmed.trim(0, eq_pos)).lower()
+          let pval = _OWS.trim(trimmed.trim(eq_pos + 1))
 
           if (pname == "q") and (not found_q) then
             found_q = true

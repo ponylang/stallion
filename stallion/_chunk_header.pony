@@ -63,9 +63,9 @@ primitive _ChunkHeader
     let s = _OWS.trim(seg)
     if s.size() == 0 then return false end
     match \exhaustive\ try s.find("=")?.usize() else None end
-    | let eq: USize =>
-      _Token.valid(_OWS.trim(s.trim(0, eq))) and
-        _valid_ext_val(_OWS.trim(s.trim(eq + 1)))
+    | let eq_pos: USize =>
+      _Token.valid(_OWS.trim(s.trim(0, eq_pos))) and
+        _valid_ext_val(_OWS.trim(s.trim(eq_pos + 1)))
     | None =>
       _Token.valid(s)
     end
