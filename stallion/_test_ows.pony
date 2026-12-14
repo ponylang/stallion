@@ -39,10 +39,14 @@ class \nodoc\ iso _TestOWS is UnitTest
     // buffer. Source has two leading OWS bytes, so the view starts at
     // offset 2.
     let src: String val = "  x y "
-    h.assert_eq[USize](
-      src.cpointer().usize() + 2,
-      _OWS.trim(src).cpointer().usize(),
-      "trim returns a zero-copy view aliasing the source")
+    try
+      h.assert_eq[USize](
+        src.cpointer_at(2)?.usize(),
+        _OWS.trim(src).cpointer().usize(),
+        "trim returns a zero-copy view aliasing the source")
+    else
+      h.fail("offset 2 is outside the source string")
+    end
 
     // chars: the set passed to stdlib String.strip.
     h.assert_eq[String val](" \t", _OWS.chars(), "OWS charset")
