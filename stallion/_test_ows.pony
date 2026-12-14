@@ -40,7 +40,7 @@ class \nodoc\ iso _TestOWS is UnitTest
     // offset 2.
     let src: String val = "  x y "
     h.assert_eq[USize](
-      src.cpointer(2).usize(),
+      src.cpointer().usize() + 2,
       _OWS.trim(src).cpointer().usize(),
       "trim returns a zero-copy view aliasing the source")
 
