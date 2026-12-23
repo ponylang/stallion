@@ -40,11 +40,9 @@ primitive SameSiteRequiresSecure is _SetCookieBuildError
 
 // SetCookieBuildError union type alias.
 type SetCookieBuildError is
-  (
-    ( InvalidCookieName
-    | InvalidCookieValue
-    | InvalidCookiePath
-    | InvalidCookieDomain
-    | CookiePrefixViolation
-    | SameSiteRequiresSecure )
-  & _SetCookieBuildError )
+  ( InvalidCookieName
+  | InvalidCookieValue
+  | InvalidCookiePath
+  | InvalidCookieDomain
+  | CookiePrefixViolation
+  | SameSiteRequiresSecure )
