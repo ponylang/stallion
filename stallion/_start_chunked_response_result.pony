@@ -33,12 +33,10 @@ primitive ConnectionClosed is _StartChunkedResponseResult
   fun string(): String => "ConnectionClosed"
 
 type StartChunkedResponseResult is
-  (
-    ( StreamingStarted
-    | AlreadyResponded
-    | ChunkedNotSupported
-    | ConnectionClosed )
-  & _StartChunkedResponseResult )
+  ( StreamingStarted
+  | AlreadyResponded
+  | ChunkedNotSupported
+  | ConnectionClosed )
   """
   Result of `Responder.start_chunked_response()`: streaming started, or the
   reason it did not — HTTP/1.0 does not support chunked transfer encoding, a

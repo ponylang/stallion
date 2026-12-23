@@ -20,4 +20,4 @@ primitive SameSiteNone is _SameSite
   fun string(): String => "None"
 
 // The SameSite attribute for Set-Cookie headers.
-type SameSite is ((SameSiteStrict | SameSiteLax | SameSiteNone) & _SameSite)
+type SameSite is (SameSiteStrict | SameSiteLax | SameSiteNone)

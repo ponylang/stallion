@@ -15,7 +15,7 @@ primitive HTTP11 is _Version
   fun string(): String => "HTTP/1.1"
   fun eq(that: Version): Bool => that is this
 
-type Version is ((HTTP10 | HTTP11) & _Version)
+type Version is (HTTP10 | HTTP11)
   """
   HTTP protocol version, either HTTP/1.0 or HTTP/1.1.
   """
